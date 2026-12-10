@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@900&display=swap">
+<style>
+  *{margin:0;box-sizing:border-box}
+  body{width:1200px;height:630px;overflow:hidden;font-family:"Noto Sans TC",sans-serif;position:relative;background:radial-gradient(120% 110% at 50% 30%,#d7e2e6 0%,#ece6d2 45%,#f6e3b6 100%);}
+  .shot{position:absolute;left:50%;top:-58px;width:1120px;transform:translateX(-50%);-webkit-mask-image:radial-gradient(70% 72% at 50% 48%,#000 62%,transparent 100%);mask-image:radial-gradient(70% 72% at 50% 48%,#000 62%,transparent 100%);}
+  /* 四周奶油色柔邊＋金框，讓畫面聚焦中間 */
+  .vig{position:absolute;inset:0;background:radial-gradient(120% 105% at 50% 42%, rgba(246,231,196,0) 58%, rgba(246,231,196,.85) 100%);}
+  .frame{position:absolute;inset:16px;border:3px solid rgba(201,162,74,.85);border-radius:26px;box-shadow:inset 0 0 0 6px rgba(255,250,235,.55);}
+  .cap{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);display:flex;flex-direction:row;align-items:center;gap:18px;}
+  .sub{font-size:25px;font-weight:900;color:#5a3414;letter-spacing:4px;background:rgba(255,248,230,.93);border:2px solid #e3c06a;border-radius:999px;padding:8px 30px;box-shadow:0 6px 16px rgba(80,50,15,.18);white-space:nowrap}
+  .cta{display:flex;align-items:center;gap:14px;font-size:31px;font-weight:900;color:#fff3d4;letter-spacing:5px;white-space:nowrap;
+    background:linear-gradient(180deg,#9a6634,#6e421d);border:3px solid #e3c06a;border-radius:999px;padding:10px 34px 10px 28px;box-shadow:0 10px 24px rgba(60,30,8,.35);}
+  .cta svg{flex:none}
+</style></head><body>
+  <img class="shot" src="house_shot.png">
+  <div class="vig"></div>
+  <div class="frame"></div>
+  <div class="cap">
+    <div class="sub">每日手工現包 · 媽媽的古早味水餃</div>
+    <div class="cta"><svg width="34" height="34" viewBox="0 0 30 30"><path d="M8 26V12a7 7 0 0 1 14 0v14z" fill="#fff3d4"/><circle cx="15" cy="12" r="2.6" fill="#c9a24a"/><circle cx="18.8" cy="19" r="1.2" fill="#c9a24a"/></svg>走進 3D 水餃屋</div>
+  </div>
+</body></html>
