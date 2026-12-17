@@ -53,35 +53,6 @@
   body.entered #enterBtn{pointer-events:none;visibility:hidden;}
   body:not(.entered) canvas{cursor:pointer;}
 
-  /* 店外：招牌食材強調圓章 */
-  .feat{position:absolute;width:176px;height:176px;border-radius:50%;background:#fffaf0;border:5px solid #4a2c12;box-shadow:0 8px 0 rgba(74,44,18,.22),0 14px 28px rgba(60,35,10,.25);
-    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;animation:featbob 3.2s ease-in-out infinite;}
-  .feat svg{width:54px;height:54px;}
-  .feat .fn{font-family:"Noto Serif TC","DFKai-SB",serif;font-weight:900;font-size:23px;color:#4a2c12;letter-spacing:1px;line-height:1.15;white-space:nowrap;}
-  .feat .fd{margin-top:7px;background:#f6cd4f;border:2.5px solid #4a2c12;border-radius:999px;font-size:14.5px;font-weight:900;color:#4a2c12;letter-spacing:1px;padding:2px 11px 3px;white-space:nowrap;}
-  .feat .tg{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:#7a4a22;color:#fff3d4;border:2px solid #e3c06a;border-radius:999px;font-size:12px;font-weight:900;letter-spacing:2px;padding:2px 10px;white-space:nowrap;}
-  .feat.l{left:max(24px,5vw);top:32vh;--r:-6deg;}
-  .feat.r{right:max(24px,5vw);top:30vh;--r:6deg;animation-delay:-1.6s;}
-  @keyframes featbob{0%,100%{transform:rotate(var(--r)) translateY(0)}50%{transform:rotate(var(--r)) translateY(-8px)}}
-  /* 4:3 這類偏方的橫向螢幕：縮小放到左上、右上角 */
-  @media (max-aspect-ratio: 8/5) and (min-aspect-ratio: 13/10){
-    .feat{width:138px;height:138px;border-width:4px;}
-    .feat svg{width:40px;height:40px;} .feat .fn{font-size:18px;} .feat .fd{font-size:12px;padding:1px 8px 2px;margin-top:5px;} .feat .tg{font-size:11px;top:-12px;}
-    .feat.l{left:max(18px,3vw);top:13vh;}
-    .feat.r{right:max(18px,3vw);top:12vh;}
-  }
-  /* 直式螢幕（手機、直立平板）：兩顆並排放在上方天空 */
-  @media (max-aspect-ratio: 13/10){
-    .feat{width:150px;height:150px;border-width:4px;}
-    .feat svg{width:44px;height:44px;} .feat .fn{font-size:19px;} .feat .fd{font-size:12.5px;padding:1px 9px 2px;margin-top:5px;}
-    .feat.l{left:auto;right:calc(50% + 10px);top:max(64px,8vh);}
-    .feat.r{right:auto;left:calc(50% + 10px);top:max(64px,8vh);}
-  }
-  @media (max-aspect-ratio: 13/10) and (max-height:700px){
-    .feat{width:126px;height:126px;}
-    .feat svg{width:36px;height:36px;} .feat .fn{font-size:16px;} .feat .fd{font-size:11px;padding:1px 7px 2px;margin-top:4px;} .feat .tg{font-size:10.5px;top:-11px;padding:1px 8px;}
-    .feat.l,.feat.r{top:44px;}
-  }
   /* 小手機：進店按鈕不要斷行 */
   @media (max-width:380px){
     #enterBtn{font-size:17px;letter-spacing:2px;padding:12px 24px 12px 20px;}
@@ -169,8 +140,6 @@
 <div id="veil"><i style="left:10%;top:30%;width:46vmax;height:46vmax"></i><i style="left:50%;top:10%;width:52vmax;height:52vmax;animation-delay:.3s"></i><i style="left:20%;top:55%;width:50vmax;height:50vmax;animation-delay:.6s"></i><b class="serif">歡迎光臨</b></div>
 
 <div id="entrance">
-  <div class="feat l"><span class="tg">招牌食材</span><svg viewBox="0 0 64 64"><path d="M11 40c-3-9 1-17 8-20 1 7-2 14-8 20z" fill="#5d9a3c"/><path d="M53 40c3-9-1-17-8-20-1 7 2 14 8 20z" fill="#5d9a3c"/><path d="M12 38c0-12 9-22 20-22s20 10 20 22c0 9-9 16-20 16S12 47 12 38z" fill="#7fb85a"/><path d="M18 37c0-9 6-15 14-15s14 6 14 15c0 7-6 12-14 12s-14-5-14-12z" fill="#b5dc8c"/><path d="M24 35c0-5 4-9 8-9s8 4 8 9-4 8-8 8-8-3-8-8z" fill="#e3f2cc"/><path d="M32 24v25M32 33l-6-5M32 38l6-5M32 43l-7-4M32 46l7-4" stroke="#5d9a3c" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span class="fn">梨山高麗菜</span><span class="fd">清脆爽口好吃</span></div>
-  <div class="feat r"><span class="tg">招牌食材</span><svg viewBox="0 0 64 64"><path d="M16 26l-4-12 12 6z" fill="#eaa999"/><path d="M48 26l4-12-12 6z" fill="#eaa999"/><circle cx="32" cy="36" r="19" fill="#f7d3c8"/><ellipse cx="32" cy="42" rx="9" ry="6.5" fill="#eaa999"/><ellipse cx="29" cy="42" rx="1.8" ry="2.6" fill="#a8655a"/><ellipse cx="35" cy="42" rx="1.8" ry="2.6" fill="#a8655a"/><circle cx="24.5" cy="31.5" r="2.4" fill="#3a2a20"/><circle cx="39.5" cy="31.5" r="2.4" fill="#3a2a20"/><circle cx="20" cy="39" r="2.6" fill="#f2b3a6" opacity=".8"/><circle cx="44" cy="39" r="2.6" fill="#f2b3a6" opacity=".8"/></svg><span class="fn">豬胛心肉</span><span class="fd">鮮嫩多汁</span></div>
   <div class="ent">
     <div class="ex">每日手工現包 · 媽媽的古早味水餃</div>
     <button id="enterBtn"><svg width="30" height="26" viewBox="0 0 30 26"><g fill="#fff3d4" stroke="#5a3414" stroke-width="1"><path d="M9 24V11a6 6 0 0 1 12 0v13z"/></g><circle cx="15" cy="11" r="2.4" fill="#e3c06a"/><circle cx="18.6" cy="17.5" r="1" fill="#e3c06a"/></svg>推開圓門 · 走進水餃屋</button>
