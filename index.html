@@ -1590,15 +1590,15 @@ function buildMakingTable(){
   // 一疊水餃皮
   for(let i=0;i<7;i++){const w=new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.3,0.018,28),mat(0xfaf5ea,0.9)); w.position.set(X-1.15+(i%2)*0.02,1.625+i*0.02,Z-0.45); w.castShadow=true; scene.add(w);}
   // 一碗餡料
-  const bowl=new THREE.Mesh(new THREE.SphereGeometry(0.42,24,14,0,6.28,Math.PI/2,Math.PI/2),mat(0xfbf8f0,0.4)); bowl.position.set(X+0.2,2.03,Z-0.45); bowl.scale.y=0.8; sh(bowl); scene.add(bowl);
+  const bowl=new THREE.Mesh(new THREE.SphereGeometry(0.42,24,14,0,6.28,Math.PI/2,Math.PI/2),mat(0xfbf8f0,0.4)); bowl.position.set(X+0.0,2.03,Z-0.12); bowl.scale.y=0.8; sh(bowl); scene.add(bowl);
   const fill=new THREE.Mesh(new THREE.CircleGeometry(0.39,24), new THREE.MeshStandardMaterial({roughness:0.9,map:canvasTex(128,128,(x)=>{x.fillStyle='#e7b5a0';x.fillRect(0,0,128,128);
     for(let i=0;i<160;i++){x.fillStyle=['#d79c88','#f2cdb9','#a9c97a','#cfe3a4'][i%4];x.beginPath();x.arc(Math.random()*128,Math.random()*128,2+Math.random()*4,0,7);x.fill();}})}));
-  fill.rotation.x=-Math.PI/2; fill.position.set(X+0.2,1.98,Z-0.45); scene.add(fill);
+  fill.rotation.x=-Math.PI/2; fill.position.set(X+0.0,1.98,Z-0.12); scene.add(fill);
   // 木托盤＋排排站的生水餃
-  const tray=sh(box(1.6,0.08,1.1,mat(0xb07c48,0.8))); tray.position.set(X+0.95,1.65,Z+0.15); scene.add(tray);
-  for(let r=0;r<3;r++)for(let c=0;c<4;c++){const d=dumpling(0.16,dumpRaw); d.position.set(X+0.42+c*0.36,1.69+d.userData.lift,Z-0.2+r*0.34); d.rotation.y=Math.PI/2+(Math.random()-0.5)*0.15; scene.add(d);}
+  const tray=sh(box(1.44,0.08,1.1,mat(0xb07c48,0.8))); tray.position.set(X+1.08,1.65,Z+0.15); scene.add(tray);
+  for(let r=0;r<3;r++)for(let c=0;c<4;c++){const d=dumpling(0.16,dumpRaw); d.position.set(X+0.6+c*0.32,1.69+d.userData.lift,Z-0.2+r*0.34); d.rotation.y=Math.PI/2+(Math.random()-0.5)*0.15; scene.add(d);}
   focusMap.table={pos:new THREE.Vector3(6.7,4.6,2.4), tgt:new THREE.Vector3(9.2,1.2,-1.8)};
-  ingredientBoard(X-0.95,1.61,Z-0.8,focusMap.table.pos);
+  ingredientBoard(X-1.12,1.61,Z-0.9,focusMap.table.pos);
   hitBox('table',X,1.9,Z,3.6,1.2,2.0);
   addBadge('table','手工現包',X,3.25,Z);
 }
@@ -1631,7 +1631,7 @@ function ingredientBoard(X,Y,Z,face){
     t.needsUpdate=true;
   }
   draw(); icons.forEach(im=>im.onload=draw); if(document.fonts) document.fonts.ready.then(draw);
-  const bw=2.05, bh=bw*H/W;
+  const bw=1.75, bh=bw*H/W;
   const grp=new THREE.Group(); grp.position.set(X,Y,Z);
   const board=new THREE.Mesh(new THREE.PlaneGeometry(bw,bh),new THREE.MeshStandardMaterial({map:t,roughness:0.8,transparent:true}));
   board.position.y=bh/2+0.06; board.rotation.x=-0.12; board.castShadow=true; grp.add(board);
